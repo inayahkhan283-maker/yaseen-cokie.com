@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+    <style>
+        /* Page background */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Login box style */
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Input fields */
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        /* Button style */
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <h2>Welcome</h2>
+        <p>Enter your email to continue</p>
+        <input type="email" id="email" placeholder="Your email" required>
+        <button onclick="login()">Continue</button>
+    </div>
+
+    <script>
+        function login() {
+            var email = document.getElementById("email").value.trim();
+
+            if (email === "") {
+                alert("Please enter your email!");
+            } else {
+                // Save email in browser
+                localStorage.setItem("userEmail", email);
+
+                // Redirect to homepage
+                window.location.href = "home.html";
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Page</title>
+</head>
+<body style="font-family: Arial; text-align:center; margin-top:100px;">
+    <h1>Welcome to the Website 🎉</h1>
+    <p id="welcomeMessage"></p>
+
+    <script>
+        var email = localStorage.getItem("userEmail");
+
+        if (email) {
+            document.getElementById("welcomeMessage").innerHTML = 
+                "Logged in as: <strong>" + email + "</strong>";
+        } else {
+            // If no email, redirect back to login
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+html
+
+<Index.html>
+<html>
+
+
+<!DOCTYPE html>
+<html>
+</head>
+        <title<my first website</title>
+<html>
+     <style>
+        body {
+            margin:0;
+            font-family: Arial,sans-serif;
+            background: linear-gradient(to right, #413b5f,#928dad);
+            text-align center;
+            color :white;
+
+            background-color: black;
+
+        }
+ 
+
+           .container {
+            padding:50px 20px;
+
+
+           }
+        h1 {
+            color:antiquewhite  /*paragraph colour here */
+
+        }
+        </style>
+        
+    
+            
+        
+       <h1<hello World</h1>
+        <h1>YASEEN COKIE STORE.<h1>
+        </body
+        </html>
+        
+
+     <p1><Yaseen cokie store</p1>
+     <p2>< In this shop i offer
+        u dilesious cokies and many more thing like milk
+        <image src="cokie.jpg" width="300">
+
+
+            <image src="cake.jpg" width="200">
+<p>
+     price range: 1£-100£
+    <p/>
+
+
+<image src="milk.jpg" width="200">
+
+
+    <!DOCTYPE html>
+<html>
+<head>
+  <title>Contact Form</title>
+  <style>
+    body {
+      body {
+    background: linear-gradient(-45deg, #667eea, #764ba2, #43cea2, #185a9d);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+    }
+
+    .form-container {
+      width: 400px;
+      margin: 50px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #007BFF;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="form-container">
+  <h2>Contact Us</h2>
+  <form action="submit.php" method="POST">
+    
+    <label>Name:</label>
+    <input type="text" name="name" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" required>
+
+    <label>Message:</label>
+    <textarea name="message" rows="4" required></textarea>
+
+    <button type="submit">Submit</button>
+
+  </form>
+</div>
+
+</body>
+</html>
+
+
+
+<section>
+  <h2>Leave a Comment</h2>
+
+  <input type="text" id="name" placeholder="Your Name">
+  <textarea id="message" placeholder="Write your comment..."></textarea>
+  <button onclick="addComment()">Post Comment</button>
+
+  <div id="comments"></div>
+</section>
+
+<script>
+function addComment() {
+    let name = document.getElementById("name").value;
+    let message = document.getElementById("message").value;
+
+    if (name && message) {
+        let commentBox = document.getElementById("comments");
+
+        let newComment = document.createElement("div");
+        newComment.innerHTML = "<strong>" + name + "</strong><p>" + message + "</p><hr>";
+
+        commentBox.prepend(newComment);
+
+        document.getElementById("name").value = "";
+        document.getElementById("message").value = "";
+    }
+}
+</script>
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Notes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        #noteInput {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            resize: none;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .note {
+            background: white;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .note p {
+            margin: 0;
+        }
+
+        .note small {
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Notes</h1>
+
+    <textarea id="noteInput" placeholder="Write your note here..."></textarea><br>
+    <button onclick="addNote()">Add Note</button>
+
+    <div id="notesContainer"></div>
+
+    <script>
+        // Load notes from localStorage
+        let notes = JSON.parse(localStorage.getItem('notes')) || [];
+
+        const notesContainer = document.getElementById('notesContainer');
+        const noteInput = document.getElementById('noteInput');
+
+        function displayNotes() {
+            notesContainer.innerHTML = '';
+            notes.forEach((note, index) => {
+                const noteDiv = document.createElement('div');
+                noteDiv.className = 'note';
+                noteDiv.innerHTML = `
+                    <p>${note.text}</p>
+                    <small>${note.date}</small><br>
+                    <button onclick="deleteNote(${index})">Delete</button>
+                `;
+                notesContainer.prepend(noteDiv);
+            });
+        }
+
+        function addNote() {
+            const text = noteInput.value.trim();
+            if (text === '') {
+                alert('Please write a note!');
+                return;
+            }
+
+            const date = new Date().toLocaleString();
+            notes.push({ text, date });
+            localStorage.setItem('notes', JSON.stringify(notes));
+            noteInput.value = '';
+            displayNotes();
+        }
+
+        function deleteNote(index) {
+            notes.splice(index, 1);
+            localStorage.setItem('notes', JSON.stringify(notes));
+            displayNotes();
+        }
+
+        // Display existing notes on page load
+        displayNotes();
+    </script>
+
+</body>
+</html>
+
+
+                
